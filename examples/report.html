@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site audit · http://127.0.0.1:8104/</title>
+<meta name="description" content="site-auditor report for http://127.0.0.1:8104/: score 86/100.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f1eee8; --paper: #f8f6f2; --ink: #0b0b0b; --muted: #5d5a55; --line: #dcd7ce;
+    --teal: #0e4f4a; --teal-soft: #dfe9e6; --coral: #ff6f5e; --amber: #b7791f; --sky: #3c6e8f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink);
+         font: 15px/1.55 "Inter Tight", system-ui, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 28px 80px; }
+  h1, h2, h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; margin: 0; }
+  h1 { font-size: 54px; line-height: 1; letter-spacing: -0.5px; }
+  h1 em { color: var(--teal); }
+  h2 { font-size: 32px; margin: 56px 0 18px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--muted);
+             font-weight: 600; }
+  .eyebrow b { color: var(--coral); font-weight: 600; }
+  a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end;
+          border-bottom: 1px solid var(--ink); padding-bottom: 28px; }
+  .target { margin-top: 14px; font-size: 17px; word-break: break-all; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .score { --p: 86; width: 168px; height: 168px; border-radius: 50%;
+           background: conic-gradient(var(--teal) calc(var(--p) * 1%), var(--line) 0);
+           display: grid; place-items: center; }
+  .score > div { width: 136px; height: 136px; border-radius: 50%; background: var(--cream);
+                 display: grid; place-items: center; text-align: center; }
+  .score strong { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 60px; line-height: .9; }
+  .score span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid var(--line); }
+  .stat { padding: 20px 0 18px; border-right: 1px solid var(--line); padding-left: 18px; }
+  .stat:first-child { padding-left: 0; } .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-family: "Instrument Serif", serif; font-weight: 400; font-size: 36px; line-height: 1.1; }
+  .stat small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .stat.err b { color: var(--coral); }
+  .pill { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .06em;
+          text-transform: uppercase; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+  .pill.error { background: var(--coral); color: var(--ink); }
+  .pill.warning { background: #f3dfb8; color: #5c3d07; }
+  .pill.info { background: var(--teal-soft); color: var(--teal); }
+  details { background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+            margin-bottom: 10px; overflow: hidden; }
+  summary { cursor: pointer; padding: 14px 18px; display: flex; gap: 12px; align-items: center;
+            list-style: none; font-weight: 500; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; margin-left: auto; color: var(--muted); font-size: 18px; }
+  details[open] summary::after { content: "–"; }
+  summary .count { color: var(--muted); font-weight: 400; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-weight: 600; font-size: 11px; text-transform: uppercase;
+       letter-spacing: .08em; color: var(--muted); padding: 8px 18px; border-top: 1px solid var(--line); }
+  td { padding: 9px 18px; border-top: 1px solid var(--line); vertical-align: top; word-break: break-word; }
+  td code, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; }
+  .rule { color: var(--teal); white-space: nowrap; }
+  .detail { color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--teal); color: var(--teal); border-radius: 99px; padding: 4px 12px; font-size: 13px; }
+  .chip b { font-weight: 600; margin-left: 4px; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; min-width: 120px; }
+  .bar i { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
+  .ps { font-family: "Instrument Serif", serif; font-size: 22px; min-width: 38px; }
+  .ps.low { color: var(--coral); }
+  .empty { color: var(--muted); font-style: italic; padding: 4px 0; }
+  #crawl td:first-child { white-space: nowrap; color: var(--muted); }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--ink); color: var(--muted);
+           font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 800px) {
+    .hero, .grid2 { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(3, 1fr); }
+    h1 { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">site-auditor <b>●</b> report</div>
+    <h1 style="margin-top:14px">Site <em>audit</em></h1>
+    <div class="target"><a href="http://127.0.0.1:8104/">http://127.0.0.1:8104/</a></div>
+    <div class="meta">Generated 2026-12-18T17:27:53+00:00 · 3.712s · max 50 pages, depth 4, concurrency 8</div>
+  </div>
+  <div class="score" aria-label="Score 86 out of 100">
+    <div><div><strong>86</strong><span>GRADE B</span></div></div>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="stat"><b>7</b><small>Pages crawled</small></div>
+  <div class="stat"><b>11</b><small>URLs checked</small></div>
+  <div class="stat err"><b>3</b><small>Broken URLs</small></div>
+  <div class="stat err"><b>3</b><small>Errors</small></div>
+  <div class="stat"><b>15</b><small>Warnings</small></div>
+  <div class="stat"><b>5</b><small>Notices</small></div>
+</section>
+
+<section id="by-severity">
+  <h2>Issues by severity</h2>
+  <details open>
+    <summary><span class="pill error">error</span> 3 issues</summary>
+    <table>
+      <tr><th>Rule</th><th>Problem</th><th>Page</th><th>Detail</th></tr>
+      <tr><td class="rule mono">links.broken-internal</td><td>Broken internal link</td>
+          <td><a href="http://127.0.0.1:8104/contact.html">/contact.html</a></td><td class="detail">/api/contact-form -&gt; HTTP 500</td></tr>
+      <tr><td class="rule mono">links.broken-internal</td><td>Broken internal link</td>
+          <td><a href="http://127.0.0.1:8104/products.html?b=2&amp;a=1">/products.html?b=2&amp;a=1</a></td><td class="detail">/missing-product.html -&gt; HTTP 404</td></tr>
+      <tr><td class="rule mono">schema.jsonld-invalid</td><td>JSON-LD block cannot be parsed</td>
+          <td><a href="http://127.0.0.1:8104/products.html?b=2&amp;a=1">/products.html?b=2&amp;a=1</a></td><td class="detail">block 2: Expecting property name enclosed in double quotes (line 2, column 87)</td></tr>
+    </table>
+  </details>
+  <details >
+    <summary><span class="pill warning">warning</span> 15 issues</summary>
+    <table>
+      <tr><th>Rule</th><th>Problem</th><th>Page</th><th>Detail</th></tr>
+      <tr><td class="rule mono">links.broken-external</td><td>Broken external link</td>
+          <td><a href="http://127.0.0.1:8104/">/</a></td><td class="detail">http://localhost:8104/partner-shop -&gt; HTTP 404</td></tr>
+      <tr><td class="rule mono">links.redirect-chain</td><td>Link goes through a redirect chain</td>
+          <td><a href="http://127.0.0.1:8104/">/</a></td><td class="detail">2 hops: /old-page -&gt; /older-page -&gt; /blog/</td></tr>
+      <tr><td class="rule mono">seo.description-duplicate</td><td>Meta description is shared with other pages</td>
+          <td><a href="http://127.0.0.1:8104/">/</a></td><td class="detail">also on /contact.html</td></tr>
+      <tr><td class="rule mono">seo.title-duplicate</td><td>Title is shared with other pages</td>
+          <td><a href="http://127.0.0.1:8104/">/</a></td><td class="detail">&#34;northwind coffee roasters - fresh beans weekly&#34; also on /contact.html</td></tr>
+      <tr><td class="rule mono">seo.description-missing</td><td>Missing or empty meta description</td>
+          <td><a href="http://127.0.0.1:8104/about.html">/about.html</a></td><td class="detail"></td></tr>
+      <tr><td class="rule mono">seo.h1-multiple</td><td>Page has more than one &lt;h1&gt;</td>
+          <td><a href="http://127.0.0.1:8104/about.html">/about.html</a></td><td class="detail">2 h1s: About Northwind | Meet the team</td></tr>
+      <tr><td class="rule mono">seo.img-alt-missing</td><td>Images without alt attribute</td>
+          <td><a href="http://127.0.0.1:8104/about.html">/about.html</a></td><td class="detail">1 image(s): /assets/team.jpg</td></tr>
+      <tr><td class="rule mono">links.redirect-chain</td><td>Link goes through a redirect chain</td>
+          <td><a href="http://127.0.0.1:8104/blog/">/blog/</a></td><td class="detail">2 hops: /old-page -&gt; /older-page -&gt; /blog/</td></tr>
+      <tr><td class="rule mono">seo.description-duplicate</td><td>Meta description is shared with other pages</td>
+          <td><a href="http://127.0.0.1:8104/contact.html">/contact.html</a></td><td class="detail">also on /</td></tr>
+      <tr><td class="rule mono">seo.h1-missing</td><td>Page has no &lt;h1&gt;</td>
+          <td><a href="http://127.0.0.1:8104/contact.html">/contact.html</a></td><td class="detail"></td></tr>
+      <tr><td class="rule mono">seo.title-duplicate</td><td>Title is shared with other pages</td>
+          <td><a href="http://127.0.0.1:8104/contact.html">/contact.html</a></td><td class="detail">&#34;northwind coffee roasters - fresh beans weekly&#34; also on /</td></tr>
+      <tr><td class="rule mono">seo.img-alt-missing</td><td>Images without alt attribute</td>
+          <td><a href="http://127.0.0.1:8104/gallery.html">/gallery.html</a></td><td class="detail">3 image(s): /assets/g31.jpg, /assets/g32.jpg, /assets/g33.jpg</td></tr>
+      <tr><td class="rule mono">weight.image-count</td><td>Page loads many images</td>
+          <td><a href="http://127.0.0.1:8104/gallery.html">/gallery.html</a></td><td class="detail">34 images (limit 30)</td></tr>
+      <tr><td class="rule mono">seo.canonical-missing</td><td>Missing rel=canonical</td>
+          <td><a href="http://127.0.0.1:8104/products.html?b=2&amp;a=1">/products.html?b=2&amp;a=1</a></td><td class="detail"></td></tr>
+      <tr><td class="rule mono">seo.title-length</td><td>Title length outside the recommended range</td>
+          <td><a href="http://127.0.0.1:8104/products.html?b=2&amp;a=1">/products.html?b=2&amp;a=1</a></td><td class="detail">86 characters (recommended 30-60)</td></tr>
+    </table>
+  </details>
+  <details >
+    <summary><span class="pill info">info</span> 5 issues</summary>
+    <table>
+      <tr><th>Rule</th><th>Problem</th><th>Page</th><th>Detail</th></tr>
+      <tr><td class="rule mono">schema.none</td><td>No structured data (JSON-LD) found</td>
+          <td><a href="http://127.0.0.1:8104/contact.html">/contact.html</a></td><td class="detail"></td></tr>
+      <tr><td class="rule mono">schema.none</td><td>No structured data (JSON-LD) found</td>
+          <td><a href="http://127.0.0.1:8104/gallery.html">/gallery.html</a></td><td class="detail"></td></tr>
+      <tr><td class="rule mono">schema.none</td><td>No structured data (JSON-LD) found</td>
+          <td><a href="http://127.0.0.1:8104/landing.html">/landing.html</a></td><td class="detail"></td></tr>
+      <tr><td class="rule mono">seo.noindex</td><td>Page is excluded from search (noindex)</td>
+          <td><a href="http://127.0.0.1:8104/landing.html">/landing.html</a></td><td class="detail">meta robots=&#34;noindex, follow&#34;</td></tr>
+      <tr><td class="rule mono">seo.description-length</td><td>Meta description length outside the recommended range</td>
+          <td><a href="http://127.0.0.1:8104/products.html?b=2&amp;a=1">/products.html?b=2&amp;a=1</a></td><td class="detail">11 characters (recommended 70-160)</td></tr>
+    </table>
+  </details>
+</section>
+
+<section id="by-page">
+  <h2>Issues by page</h2>
+  <details>
+    <summary>
+      <span class="ps ">71</span>
+      <span class="mono">/products.html?b=2&amp;a=1</span>
+      <span class="count">2 errors · 2 warnings · 1 notices</span>
+    </summary>
+    <table>
+      <tr><th colspan="3">Title: Shop all coffee beans, blends, single origins, decaf, gift boxes and brewing equipment · HTTP 200 · depth 1 · 144.9 ms</th></tr>
+      <tr><td style="width:96px"><span class="pill error">error</span></td>
+          <td>Broken internal link <span class="rule mono">links.broken-internal</span></td><td class="detail">/missing-product.html -&gt; HTTP 404</td></tr>
+      <tr><td style="width:96px"><span class="pill error">error</span></td>
+          <td>JSON-LD block cannot be parsed <span class="rule mono">schema.jsonld-invalid</span></td><td class="detail">block 2: Expecting property name enclosed in double quotes (line 2, column 87)</td></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Missing rel=canonical <span class="rule mono">seo.canonical-missing</span></td><td class="detail"></td></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Title length outside the recommended range <span class="rule mono">seo.title-length</span></td><td class="detail">86 characters (recommended 30-60)</td></tr>
+      <tr><td style="width:96px"><span class="pill info">info</span></td>
+          <td>Meta description length outside the recommended range <span class="rule mono">seo.description-length</span></td><td class="detail">11 characters (recommended 70-160)</td></tr>
+    </table>
+  </details>
+  <details>
+    <summary>
+      <span class="ps ">77</span>
+      <span class="mono">/contact.html</span>
+      <span class="count">1 errors · 3 warnings · 1 notices</span>
+    </summary>
+    <table>
+      <tr><th colspan="3">Title: Northwind Coffee Roasters - Fresh beans weekly · HTTP 200 · depth 1 · 141.2 ms</th></tr>
+      <tr><td style="width:96px"><span class="pill error">error</span></td>
+          <td>Broken internal link <span class="rule mono">links.broken-internal</span></td><td class="detail">/api/contact-form -&gt; HTTP 500</td></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Meta description is shared with other pages <span class="rule mono">seo.description-duplicate</span></td><td class="detail">also on /</td></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Page has no &lt;h1&gt; <span class="rule mono">seo.h1-missing</span></td><td class="detail"></td></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Title is shared with other pages <span class="rule mono">seo.title-duplicate</span></td><td class="detail">&#34;northwind coffee roasters - fresh beans weekly&#34; also on /</td></tr>
+      <tr><td style="width:96px"><span class="pill info">info</span></td>
+          <td>No structured data (JSON-LD) found <span class="rule mono">schema.none</span></td><td class="detail"></td></tr>
+    </table>
+  </details>
+  <details>
+    <summary>
+      <span class="ps ">84</span>
+      <span class="mono">/</span>
+      <span class="count">0 errors · 4 warnings · 0 notices</span>
+    </summary>
+    <table>
+      <tr><th colspan="3">Title: Northwind Coffee Roasters - Fresh beans weekly · HTTP 200 · depth 0 · 22.7 ms</th></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Broken external link <span class="rule mono">links.broken-external</span></td><td class="detail">http://localhost:8104/partner-shop -&gt; HTTP 404</td></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Link goes through a redirect chain <span class="rule mono">links.redirect-chain</span></td><td class="detail">2 hops: /old-page -&gt; /older-page -&gt; /blog/</td></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Meta description is shared with other pages <span class="rule mono">seo.description-duplicate</span></td><td class="detail">also on /contact.html</td></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Title is shared with other pages <span class="rule mono">seo.title-duplicate</span></td><td class="detail">&#34;northwind coffee roasters - fresh beans weekly&#34; also on /contact.html</td></tr>
+    </table>
+  </details>
+  <details>
+    <summary>
+      <span class="ps ">88</span>
+      <span class="mono">/about.html</span>
+      <span class="count">0 errors · 3 warnings · 0 notices</span>
+    </summary>
+    <table>
+      <tr><th colspan="3">Title: About us | Northwind Coffee Roasters · HTTP 200 · depth 1 · 139.0 ms</th></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Missing or empty meta description <span class="rule mono">seo.description-missing</span></td><td class="detail"></td></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Page has more than one &lt;h1&gt; <span class="rule mono">seo.h1-multiple</span></td><td class="detail">2 h1s: About Northwind | Meet the team</td></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Images without alt attribute <span class="rule mono">seo.img-alt-missing</span></td><td class="detail">1 image(s): /assets/team.jpg</td></tr>
+    </table>
+  </details>
+  <details>
+    <summary>
+      <span class="ps ">91</span>
+      <span class="mono">/gallery.html</span>
+      <span class="count">0 errors · 2 warnings · 1 notices</span>
+    </summary>
+    <table>
+      <tr><th colspan="3">Title: Roastery gallery | Northwind Coffee Roasters · HTTP 200 · depth 1 · 164.3 ms</th></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Images without alt attribute <span class="rule mono">seo.img-alt-missing</span></td><td class="detail">3 image(s): /assets/g31.jpg, /assets/g32.jpg, /assets/g33.jpg</td></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Page loads many images <span class="rule mono">weight.image-count</span></td><td class="detail">34 images (limit 30)</td></tr>
+      <tr><td style="width:96px"><span class="pill info">info</span></td>
+          <td>No structured data (JSON-LD) found <span class="rule mono">schema.none</span></td><td class="detail"></td></tr>
+    </table>
+  </details>
+  <details>
+    <summary>
+      <span class="ps ">96</span>
+      <span class="mono">/blog/</span>
+      <span class="count">0 errors · 1 warnings · 0 notices</span>
+    </summary>
+    <table>
+      <tr><th colspan="3">Title: Brewing journal | Northwind Coffee Roasters · HTTP 200 · depth 1 · 150.3 ms</th></tr>
+      <tr><td style="width:96px"><span class="pill warning">warning</span></td>
+          <td>Link goes through a redirect chain <span class="rule mono">links.redirect-chain</span></td><td class="detail">2 hops: /old-page -&gt; /older-page -&gt; /blog/</td></tr>
+    </table>
+  </details>
+  <details>
+    <summary>
+      <span class="ps ">98</span>
+      <span class="mono">/landing.html</span>
+      <span class="count">0 errors · 0 warnings · 2 notices</span>
+    </summary>
+    <table>
+      <tr><th colspan="3">Title: Spring offer: 20% off your first bag | Northwind · HTTP 200 · depth 1 · 104.0 ms</th></tr>
+      <tr><td style="width:96px"><span class="pill info">info</span></td>
+          <td>No structured data (JSON-LD) found <span class="rule mono">schema.none</span></td><td class="detail"></td></tr>
+      <tr><td style="width:96px"><span class="pill info">info</span></td>
+          <td>Page is excluded from search (noindex) <span class="rule mono">seo.noindex</span></td><td class="detail">meta robots=&#34;noindex, follow&#34;</td></tr>
+    </table>
+  </details>
+</section>
+
+<div class="grid2">
+  <section id="structured-data">
+    <h2>Structured data</h2>
+    <div class="card">
+      <div class="chips">
+<span class="chip">Organization<b>1</b></span><span class="chip">WebSite<b>1</b></span><span class="chip">AboutPage<b>1</b></span><span class="chip">Blog<b>1</b></span><span class="chip">BlogPosting<b>1</b></span><span class="chip">Product<b>1</b></span><span class="chip">Offer<b>1</b></span>      </div>
+      <table style="margin-top:14px">
+        <tr><td class="mono" style="padding-left:0">/</td><td class="detail">Organization, WebSite</td></tr>
+        <tr><td class="mono" style="padding-left:0">/about.html</td><td class="detail">AboutPage</td></tr>
+        <tr><td class="mono" style="padding-left:0">/blog/</td><td class="detail">Blog, BlogPosting</td></tr>
+        <tr><td class="mono" style="padding-left:0">/products.html?b=2&amp;a=1</td><td class="detail">Product, Offer</td></tr>
+      </table>
+    </div>
+  </section>
+  <section id="crawl">
+    <h2>Crawl</h2>
+    <div class="card">
+      <table>
+        <tr><td style="padding-left:0">Total HTML</td><td>6.7 KB</td></tr>
+        <tr><td style="padding-left:0">Images referenced</td><td>37</td></tr>
+        <tr><td style="padding-left:0">Blocked by robots.txt</td><td class="mono">/private/staff.html</td></tr>
+        <tr><td style="padding-left:0">External links checked</td><td>yes</td></tr>
+        <tr><td style="padding-left:0">User-Agent</td><td class="mono">site-auditor/0.1.0 (+https://github.com/hamzashafqat123/site-auditor)</td></tr>
+      </table>
+    </div>
+  </section>
+</div>
+
+<section id="page-weight">
+  <h2>Page weight</h2>
+  <details open>
+    <summary>HTML size and image count per page</summary>
+    <table>
+      <tr><th>Page</th><th>HTML</th><th></th><th>Images</th><th>Links</th></tr>
+      <tr><td class="mono">/gallery.html</td><td>1.9 KB</td>
+          <td><div class="bar"><i style="width: 100.0%"></i></div></td>
+          <td>34</td><td>1</td></tr>
+      <tr><td class="mono">/</td><td>1.5 KB</td>
+          <td><div class="bar"><i style="width: 78.4%"></i></div></td>
+          <td>1</td><td>12</td></tr>
+      <tr><td class="mono">/products.html?b=2&amp;a=1</td><td>0.9 KB</td>
+          <td><div class="bar"><i style="width: 46.3%"></i></div></td>
+          <td>0</td><td>2</td></tr>
+      <tr><td class="mono">/blog/</td><td>0.8 KB</td>
+          <td><div class="bar"><i style="width: 41.3%"></i></div></td>
+          <td>0</td><td>3</td></tr>
+      <tr><td class="mono">/about.html</td><td>0.7 KB</td>
+          <td><div class="bar"><i style="width: 35.7%"></i></div></td>
+          <td>2</td><td>1</td></tr>
+      <tr><td class="mono">/contact.html</td><td>0.6 KB</td>
+          <td><div class="bar"><i style="width: 30.7%"></i></div></td>
+          <td>0</td><td>2</td></tr>
+      <tr><td class="mono">/landing.html</td><td>0.5 KB</td>
+          <td><div class="bar"><i style="width: 27.4%"></i></div></td>
+          <td>0</td><td>1</td></tr>
+    </table>
+  </details>
+</section>
+
+<footer>
+  <span>site-auditor 0.1.0 · 19 rules · score = average page score (error −10, warning −4, notice −1)</span>
+  <span>Hamza Shafqat · <a href="https://hamza-shafqat.pages.dev">hamza-shafqat.pages.dev</a></span>
+</footer>
+</div>
+</body>
+</html>

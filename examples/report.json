@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "site-auditor",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-18T17:27:53+00:00",
+  "target": "http://127.0.0.1:8104/",
+  "score": 86,
+  "grade": "B",
+  "config": {
+    "max_pages": 50,
+    "max_depth": 4,
+    "concurrency": 8,
+    "timeout": 5.0,
+    "user_agent": "site-auditor/0.1.0 (+https://github.com/hamzashafqat123/site-auditor)",
+    "respect_robots": true,
+    "check_external": true,
+    "max_link_checks": 500,
+    "max_redirects": 10,
+    "rule_settings": {
+      "title_min": 30,
+      "title_max": 60,
+      "description_min": 70,
+      "description_max": 160,
+      "max_html_kb": 100,
+      "max_images": 30
+    }
+  },
+  "summary": {
+    "pages_crawled": 7,
+    "urls_checked": 11,
+    "broken_urls": 3,
+    "issues": {
+      "error": 3,
+      "warning": 15,
+      "info": 5
+    },
+    "total_html_bytes": 6896,
+    "total_images": 37,
+    "duration_s": 3.712,
+    "blocked_by_robots": [
+      "http://127.0.0.1:8104/private/staff.html"
+    ],
+    "skipped_non_html": []
+  },
+  "structured_data": {
+    "types": {
+      "Organization": 1,
+      "WebSite": 1,
+      "AboutPage": 1,
+      "Blog": 1,
+      "BlogPosting": 1,
+      "Product": 1,
+      "Offer": 1
+    }
+  },
+  "pages": [
+    {
+      "url": "http://127.0.0.1:8104/",
+      "final_url": "http://127.0.0.1:8104/",
+      "status": 200,
+      "depth": 0,
+      "title": "Northwind Coffee Roasters - Fresh beans weekly",
+      "meta_description": "Small-batch coffee roasted every Monday in Leeds and shipped the same week. Single origins, blends and brewing guides.",
+      "html_bytes": 1502,
+      "image_count": 1,
+      "link_count": 12,
+      "response_ms": 22.7,
+      "redirects": [],
+      "schema_types": [
+        "Organization",
+        "WebSite"
+      ],
+      "score": 84,
+      "issue_counts": {
+        "error": 0,
+        "warning": 4,
+        "info": 0
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8104/about.html",
+      "final_url": "http://127.0.0.1:8104/about.html",
+      "status": 200,
+      "depth": 1,
+      "title": "About us | Northwind Coffee Roasters",
+      "meta_description": null,
+      "html_bytes": 685,
+      "image_count": 2,
+      "link_count": 1,
+      "response_ms": 139.0,
+      "redirects": [],
+      "schema_types": [
+        "AboutPage"
+      ],
+      "score": 88,
+      "issue_counts": {
+        "error": 0,
+        "warning": 3,
+        "info": 0
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8104/blog/",
+      "final_url": "http://127.0.0.1:8104/blog/",
+      "status": 200,
+      "depth": 1,
+      "title": "Brewing journal | Northwind Coffee Roasters",
+      "meta_description": "Notes from the roastery: brew ratios, grind sizes, water chemistry and the beans we are excited about this month.",
+      "html_bytes": 791,
+      "image_count": 0,
+      "link_count": 3,
+      "response_ms": 150.3,
+      "redirects": [],
+      "schema_types": [
+        "Blog",
+        "BlogPosting"
+      ],
+      "score": 96,
+      "issue_counts": {
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8104/contact.html",
+      "final_url": "http://127.0.0.1:8104/contact.html",
+      "status": 200,
+      "depth": 1,
+      "title": "Northwind Coffee Roasters - Fresh beans weekly",
+      "meta_description": "Small-batch coffee roasted every Monday in Leeds and shipped the same week. Single origins, blends and brewing guides.",
+      "html_bytes": 588,
+      "image_count": 0,
+      "link_count": 2,
+      "response_ms": 141.2,
+      "redirects": [],
+      "schema_types": [],
+      "score": 77,
+      "issue_counts": {
+        "error": 1,
+        "warning": 3,
+        "info": 1
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8104/gallery.html",
+      "final_url": "http://127.0.0.1:8104/gallery.html",
+      "status": 200,
+      "depth": 1,
+      "title": "Roastery gallery | Northwind Coffee Roasters",
+      "meta_description": "Photos from the roastery floor: green beans arriving, the Diedrich roaster at work, cupping sessions and packing day.",
+      "html_bytes": 1917,
+      "image_count": 34,
+      "link_count": 1,
+      "response_ms": 164.3,
+      "redirects": [],
+      "schema_types": [],
+      "score": 91,
+      "issue_counts": {
+        "error": 0,
+        "warning": 2,
+        "info": 1
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8104/landing.html",
+      "final_url": "http://127.0.0.1:8104/landing.html",
+      "status": 200,
+      "depth": 1,
+      "title": "Spring offer: 20% off your first bag | Northwind",
+      "meta_description": "A limited spring offer for new subscribers: twenty percent off the first bag of any single origin coffee.",
+      "html_bytes": 526,
+      "image_count": 0,
+      "link_count": 1,
+      "response_ms": 104.0,
+      "redirects": [],
+      "schema_types": [],
+      "score": 98,
+      "issue_counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 2
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8104/products.html?b=2&a=1",
+      "final_url": "http://127.0.0.1:8104/products.html?b=2&a=1",
+      "status": 200,
+      "depth": 1,
+      "title": "Shop all coffee beans, blends, single origins, decaf, gift boxes and brewing equipment",
+      "meta_description": "Buy coffee.",
+      "html_bytes": 887,
+      "image_count": 0,
+      "link_count": 2,
+      "response_ms": 144.9,
+      "redirects": [],
+      "schema_types": [
+        "Product",
+        "Offer"
+      ],
+      "score": 71,
+      "issue_counts": {
+        "error": 2,
+        "warning": 2,
+        "info": 1
+      }
+    }
+  ],
+  "issues": [
+    {
+      "rule_id": "links.broken-internal",
+      "severity": "error",
+      "message": "Broken internal link",
+      "url": "http://127.0.0.1:8104/contact.html",
+      "detail": "http://127.0.0.1:8104/api/contact-form -> HTTP 500"
+    },
+    {
+      "rule_id": "links.broken-internal",
+      "severity": "error",
+      "message": "Broken internal link",
+      "url": "http://127.0.0.1:8104/products.html?b=2&a=1",
+      "detail": "http://127.0.0.1:8104/missing-product.html -> HTTP 404"
+    },
+    {
+      "rule_id": "schema.jsonld-invalid",
+      "severity": "error",
+      "message": "JSON-LD block cannot be parsed",
+      "url": "http://127.0.0.1:8104/products.html?b=2&a=1",
+      "detail": "block 2: Expecting property name enclosed in double quotes (line 2, column 87)"
+    },
+    {
+      "rule_id": "links.broken-external",
+      "severity": "warning",
+      "message": "Broken external link",
+      "url": "http://127.0.0.1:8104/",
+      "detail": "http://localhost:8104/partner-shop -> HTTP 404"
+    },
+    {
+      "rule_id": "links.redirect-chain",
+      "severity": "warning",
+      "message": "Link goes through a redirect chain",
+      "url": "http://127.0.0.1:8104/",
+      "detail": "2 hops: http://127.0.0.1:8104/old-page -> http://127.0.0.1:8104/older-page -> http://127.0.0.1:8104/blog/"
+    },
+    {
+      "rule_id": "seo.description-duplicate",
+      "severity": "warning",
+      "message": "Meta description is shared with other pages",
+      "url": "http://127.0.0.1:8104/",
+      "detail": "also on http://127.0.0.1:8104/contact.html"
+    },
+    {
+      "rule_id": "seo.title-duplicate",
+      "severity": "warning",
+      "message": "Title is shared with other pages",
+      "url": "http://127.0.0.1:8104/",
+      "detail": "\"northwind coffee roasters - fresh beans weekly\" also on http://127.0.0.1:8104/contact.html"
+    },
+    {
+      "rule_id": "seo.description-missing",
+      "severity": "warning",
+      "message": "Missing or empty meta description",
+      "url": "http://127.0.0.1:8104/about.html",
+      "detail": ""
+    },
+    {
+      "rule_id": "seo.h1-multiple",
+      "severity": "warning",
+      "message": "Page has more than one <h1>",
+      "url": "http://127.0.0.1:8104/about.html",
+      "detail": "2 h1s: About Northwind | Meet the team"
+    },
+    {
+      "rule_id": "seo.img-alt-missing",
+      "severity": "warning",
+      "message": "Images without alt attribute",
+      "url": "http://127.0.0.1:8104/about.html",
+      "detail": "1 image(s): http://127.0.0.1:8104/assets/team.jpg"
+    },
+    {
+      "rule_id": "links.redirect-chain",
+      "severity": "warning",
+      "message": "Link goes through a redirect chain",
+      "url": "http://127.0.0.1:8104/blog/",
+      "detail": "2 hops: http://127.0.0.1:8104/old-page -> http://127.0.0.1:8104/older-page -> http://127.0.0.1:8104/blog/"
+    },
+    {
+      "rule_id": "seo.description-duplicate",
+      "severity": "warning",
+      "message": "Meta description is shared with other pages",
+      "url": "http://127.0.0.1:8104/contact.html",
+      "detail": "also on http://127.0.0.1:8104/"
+    },
+    {
+      "rule_id": "seo.h1-missing",
+      "severity": "warning",
+      "message": "Page has no <h1>",
+      "url": "http://127.0.0.1:8104/contact.html",
+      "detail": ""
+    },
+    {
+      "rule_id": "seo.title-duplicate",
+      "severity": "warning",
+      "message": "Title is shared with other pages",
+      "url": "http://127.0.0.1:8104/contact.html",
+      "detail": "\"northwind coffee roasters - fresh beans weekly\" also on http://127.0.0.1:8104/"
+    },
+    {
+      "rule_id": "seo.img-alt-missing",
+      "severity": "warning",
+      "message": "Images without alt attribute",
+      "url": "http://127.0.0.1:8104/gallery.html",
+      "detail": "3 image(s): http://127.0.0.1:8104/assets/g31.jpg, http://127.0.0.1:8104/assets/g32.jpg, http://127.0.0.1:8104/assets/g33.jpg"
+    },
+    {
+      "rule_id": "weight.image-count",
+      "severity": "warning",
+      "message": "Page loads many images",
+      "url": "http://127.0.0.1:8104/gallery.html",
+      "detail": "34 images (limit 30)"
+    },
+    {
+      "rule_id": "seo.canonical-missing",
+      "severity": "warning",
+      "message": "Missing rel=canonical",
+      "url": "http://127.0.0.1:8104/products.html?b=2&a=1",
+      "detail": ""
+    },
+    {
+      "rule_id": "seo.title-length",
+      "severity": "warning",
+      "message": "Title length outside the recommended range",
+      "url": "http://127.0.0.1:8104/products.html?b=2&a=1",
+      "detail": "86 characters (recommended 30-60)"
+    },
+    {
+      "rule_id": "schema.none",
+      "severity": "info",
+      "message": "No structured data (JSON-LD) found",
+      "url": "http://127.0.0.1:8104/contact.html",
+      "detail": ""
+    },
+    {
+      "rule_id": "schema.none",
+      "severity": "info",
+      "message": "No structured data (JSON-LD) found",
+      "url": "http://127.0.0.1:8104/gallery.html",
+      "detail": ""
+    },
+    {
+      "rule_id": "schema.none",
+      "severity": "info",
+      "message": "No structured data (JSON-LD) found",
+      "url": "http://127.0.0.1:8104/landing.html",
+      "detail": ""
+    },
+    {
+      "rule_id": "seo.noindex",
+      "severity": "info",
+      "message": "Page is excluded from search (noindex)",
+      "url": "http://127.0.0.1:8104/landing.html",
+      "detail": "meta robots=\"noindex, follow\""
+    },
+    {
+      "rule_id": "seo.description-length",
+      "severity": "info",
+      "message": "Meta description length outside the recommended range",
+      "url": "http://127.0.0.1:8104/products.html?b=2&a=1",
+      "detail": "11 characters (recommended 70-160)"
+    }
+  ],
+  "rules": [
+    {
+      "id": "links.broken-external",
+      "severity": "warning",
+      "message": "Broken external link",
+      "category": "links"
+    },
+    {
+      "id": "links.broken-internal",
+      "severity": "error",
+      "message": "Broken internal link",
+      "category": "links"
+    },
+    {
+      "id": "links.redirect-chain",
+      "severity": "warning",
+      "message": "Link goes through a redirect chain",
+      "category": "links"
+    },
+    {
+      "id": "schema.jsonld-invalid",
+      "severity": "error",
+      "message": "JSON-LD block cannot be parsed",
+      "category": "structured-data"
+    },
+    {
+      "id": "schema.none",
+      "severity": "info",
+      "message": "No structured data (JSON-LD) found",
+      "category": "structured-data"
+    },
+    {
+      "id": "security.mixed-content",
+      "severity": "error",
+      "message": "HTTPS page loads resources over plain HTTP",
+      "category": "security"
+    },
+    {
+      "id": "seo.canonical-missing",
+      "severity": "warning",
+      "message": "Missing rel=canonical",
+      "category": "seo"
+    },
+    {
+      "id": "seo.description-duplicate",
+      "severity": "warning",
+      "message": "Meta description is shared with other pages",
+      "category": "seo"
+    },
+    {
+      "id": "seo.description-length",
+      "severity": "info",
+      "message": "Meta description length outside the recommended range",
+      "category": "seo"
+    },
+    {
+      "id": "seo.description-missing",
+      "severity": "warning",
+      "message": "Missing or empty meta description",
+      "category": "seo"
+    },
+    {
+      "id": "seo.h1-missing",
+      "severity": "warning",
+      "message": "Page has no <h1>",
+      "category": "seo"
+    },
+    {
+      "id": "seo.h1-multiple",
+      "severity": "warning",
+      "message": "Page has more than one <h1>",
+      "category": "seo"
+    },
+    {
+      "id": "seo.img-alt-missing",
+      "severity": "warning",
+      "message": "Images without alt attribute",
+      "category": "accessibility"
+    },
+    {
+      "id": "seo.noindex",
+      "severity": "info",
+      "message": "Page is excluded from search (noindex)",
+      "category": "seo"
+    },
+    {
+      "id": "seo.title-duplicate",
+      "severity": "warning",
+      "message": "Title is shared with other pages",
+      "category": "seo"
+    },
+    {
+      "id": "seo.title-length",
+      "severity": "warning",
+      "message": "Title length outside the recommended range",
+      "category": "seo"
+    },
+    {
+      "id": "seo.title-missing",
+      "severity": "error",
+      "message": "Missing or empty <title>",
+      "category": "seo"
+    },
+    {
+      "id": "weight.html-size",
+      "severity": "warning",
+      "message": "HTML document is heavy",
+      "category": "performance"
+    },
+    {
+      "id": "weight.image-count",
+      "severity": "warning",
+      "message": "Page loads many images",
+      "category": "performance"
+    }
+  ]
+}

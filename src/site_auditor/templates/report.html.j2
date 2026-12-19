@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site audit · {{ r.target }}</title>
+<meta name="description" content="site-auditor report for {{ r.target }}: score {{ r.score }}/100.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f1eee8; --paper: #f8f6f2; --ink: #0b0b0b; --muted: #5d5a55; --line: #dcd7ce;
+    --teal: #0e4f4a; --teal-soft: #dfe9e6; --coral: #ff6f5e; --amber: #b7791f; --sky: #3c6e8f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink);
+         font: 15px/1.55 "Inter Tight", system-ui, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 28px 80px; }
+  h1, h2, h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; margin: 0; }
+  h1 { font-size: 54px; line-height: 1; letter-spacing: -0.5px; }
+  h1 em { color: var(--teal); }
+  h2 { font-size: 32px; margin: 56px 0 18px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--muted);
+             font-weight: 600; }
+  .eyebrow b { color: var(--coral); font-weight: 600; }
+  a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end;
+          border-bottom: 1px solid var(--ink); padding-bottom: 28px; }
+  .target { margin-top: 14px; font-size: 17px; word-break: break-all; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .score { --p: {{ r.score }}; width: 168px; height: 168px; border-radius: 50%;
+           background: conic-gradient(var(--teal) calc(var(--p) * 1%), var(--line) 0);
+           display: grid; place-items: center; }
+  .score > div { width: 136px; height: 136px; border-radius: 50%; background: var(--cream);
+                 display: grid; place-items: center; text-align: center; }
+  .score strong { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 60px; line-height: .9; }
+  .score span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid var(--line); }
+  .stat { padding: 20px 0 18px; border-right: 1px solid var(--line); padding-left: 18px; }
+  .stat:first-child { padding-left: 0; } .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-family: "Instrument Serif", serif; font-weight: 400; font-size: 36px; line-height: 1.1; }
+  .stat small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .stat.err b { color: var(--coral); }
+  .pill { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .06em;
+          text-transform: uppercase; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+  .pill.error { background: var(--coral); color: var(--ink); }
+  .pill.warning { background: #f3dfb8; color: #5c3d07; }
+  .pill.info { background: var(--teal-soft); color: var(--teal); }
+  details { background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+            margin-bottom: 10px; overflow: hidden; }
+  summary { cursor: pointer; padding: 14px 18px; display: flex; gap: 12px; align-items: center;
+            list-style: none; font-weight: 500; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; margin-left: auto; color: var(--muted); font-size: 18px; }
+  details[open] summary::after { content: "–"; }
+  summary .count { color: var(--muted); font-weight: 400; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-weight: 600; font-size: 11px; text-transform: uppercase;
+       letter-spacing: .08em; color: var(--muted); padding: 8px 18px; border-top: 1px solid var(--line); }
+  td { padding: 9px 18px; border-top: 1px solid var(--line); vertical-align: top; word-break: break-word; }
+  td code, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; }
+  .rule { color: var(--teal); white-space: nowrap; }
+  .detail { color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--teal); color: var(--teal); border-radius: 99px; padding: 4px 12px; font-size: 13px; }
+  .chip b { font-weight: 600; margin-left: 4px; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; min-width: 120px; }
+  .bar i { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
+  .ps { font-family: "Instrument Serif", serif; font-size: 22px; min-width: 38px; }
+  .ps.low { color: var(--coral); }
+  .empty { color: var(--muted); font-style: italic; padding: 4px 0; }
+  #crawl td:first-child { white-space: nowrap; color: var(--muted); }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--ink); color: var(--muted);
+           font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 800px) {
+    .hero, .grid2 { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(3, 1fr); }
+    h1 { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">site-auditor <b>●</b> report</div>
+    <h1 style="margin-top:14px">Site <em>audit</em></h1>
+    <div class="target"><a href="{{ r.target }}">{{ r.target }}</a></div>
+    <div class="meta">Generated {{ r.generated_at }} · {{ r.summary.duration_s }}s · max {{ r.config.max_pages }} pages, depth {{ r.config.max_depth }}, concurrency {{ r.config.concurrency }}</div>
+  </div>
+  <div class="score" aria-label="Score {{ r.score }} out of 100">
+    <div><div><strong>{{ r.score }}</strong><span>GRADE {{ r.grade }}</span></div></div>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="stat"><b>{{ r.summary.pages_crawled }}</b><small>Pages crawled</small></div>
+  <div class="stat"><b>{{ r.summary.urls_checked }}</b><small>URLs checked</small></div>
+  <div class="stat err"><b>{{ r.summary.broken_urls }}</b><small>Broken URLs</small></div>
+  <div class="stat err"><b>{{ r.summary.issues.error }}</b><small>Errors</small></div>
+  <div class="stat"><b>{{ r.summary.issues.warning }}</b><small>Warnings</small></div>
+  <div class="stat"><b>{{ r.summary.issues.info }}</b><small>Notices</small></div>
+</section>
+
+<section id="by-severity">
+  <h2>Issues by severity</h2>
+  {% for sev in severities %}
+  {% set items = by_severity[sev] %}
+  <details {% if sev == "error" %}open{% endif %}>
+    <summary><span class="pill {{ sev }}">{{ sev }}</span> {{ items|length }} issue{{ "" if items|length == 1 else "s" }}</summary>
+    {% if items %}
+    <table>
+      <tr><th>Rule</th><th>Problem</th><th>Page</th><th>Detail</th></tr>
+      {% for i in items %}
+      <tr><td class="rule mono">{{ i.rule_id }}</td><td>{{ i.message }}</td>
+          <td><a href="{{ i.url }}">{{ i.url|rel }}</a></td><td class="detail">{{ i.detail|rel if i.detail else "" }}</td></tr>
+      {% endfor %}
+    </table>
+    {% else %}<div style="padding:0 18px 14px" class="empty">Nothing at this level.</div>{% endif %}
+  </details>
+  {% endfor %}
+</section>
+
+<section id="by-page">
+  <h2>Issues by page</h2>
+  {% for p in pages %}
+  {% set items = by_page.get(p.url, []) %}
+  <details>
+    <summary>
+      <span class="ps {% if p.score < 70 %}low{% endif %}">{{ p.score }}</span>
+      <span class="mono">{{ p.url|rel }}</span>
+      <span class="count">{{ p.issue_counts.error }} errors · {{ p.issue_counts.warning }} warnings · {{ p.issue_counts.info }} notices</span>
+    </summary>
+    <table>
+      <tr><th colspan="3">Title: {{ p.title or "(missing)" }} · HTTP {{ p.status }} · depth {{ p.depth }} · {{ p.response_ms }} ms</th></tr>
+      {% for i in items %}
+      <tr><td style="width:96px"><span class="pill {{ i.severity }}">{{ i.severity }}</span></td>
+          <td>{{ i.message }} <span class="rule mono">{{ i.rule_id }}</span></td><td class="detail">{{ i.detail|rel if i.detail else "" }}</td></tr>
+      {% else %}
+      <tr><td colspan="3" class="empty">No issues on this page.</td></tr>
+      {% endfor %}
+    </table>
+  </details>
+  {% endfor %}
+</section>
+
+<div class="grid2">
+  <section id="structured-data">
+    <h2>Structured data</h2>
+    <div class="card">
+      {% if r.structured_data.types %}
+      <div class="chips">
+        {% for t, n in r.structured_data.types.items() %}<span class="chip">{{ t }}<b>{{ n }}</b></span>{% endfor %}
+      </div>
+      {% else %}<div class="empty">No JSON-LD schema types found.</div>{% endif %}
+      <table style="margin-top:14px">
+        {% for p in r.pages if p.schema_types %}
+        <tr><td class="mono" style="padding-left:0">{{ p.url|rel }}</td><td class="detail">{{ p.schema_types|join(", ") }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </section>
+  <section id="crawl">
+    <h2>Crawl</h2>
+    <div class="card">
+      <table>
+        <tr><td style="padding-left:0">Total HTML</td><td>{{ r.summary.total_html_bytes|kb }} KB</td></tr>
+        <tr><td style="padding-left:0">Images referenced</td><td>{{ r.summary.total_images }}</td></tr>
+        <tr><td style="padding-left:0">Blocked by robots.txt</td><td class="mono">{{ r.summary.blocked_by_robots|map("rel")|join(", ") or "none" }}</td></tr>
+        <tr><td style="padding-left:0">External links checked</td><td>{{ "yes" if r.config.check_external else "no" }}</td></tr>
+        <tr><td style="padding-left:0">User-Agent</td><td class="mono">{{ r.config.user_agent }}</td></tr>
+      </table>
+    </div>
+  </section>
+</div>
+
+<section id="page-weight">
+  <h2>Page weight</h2>
+  <details open>
+    <summary>HTML size and image count per page</summary>
+    <table>
+      <tr><th>Page</th><th>HTML</th><th></th><th>Images</th><th>Links</th></tr>
+      {% for p in r.pages|sort(attribute="html_bytes", reverse=True) %}
+      <tr><td class="mono">{{ p.url|rel }}</td><td>{{ p.html_bytes|kb }} KB</td>
+          <td><div class="bar"><i style="width: {{ (100 * p.html_bytes / max_bytes)|round(1) }}%"></i></div></td>
+          <td>{{ p.image_count }}</td><td>{{ p.link_count }}</td></tr>
+      {% endfor %}
+    </table>
+  </details>
+</section>
+
+<footer>
+  <span>site-auditor {{ r.tool.version }} · {{ r.rules|length }} rules · score = average page score (error −10, warning −4, notice −1)</span>
+  <span>Hamza Shafqat · <a href="https://hamza-shafqat.pages.dev">hamza-shafqat.pages.dev</a></span>
+</footer>
+</div>
+</body>
+</html>
